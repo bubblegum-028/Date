@@ -5,16 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#783d49">
   <title>A Little Day Out</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <main class="container">
     <header class="hero">
-      <div class="eyebrow">December 26, 2026</div>
+      <div class="eyebrow">Afternoon Plans</div>
       <h1>A Little <em>Day Out</em></h1>
-      <p>PHOTOS · MATCHA · FOOD</p>
+      <p>PHOTOS · COFFEE · FOOD</p>
     </header>
 
     <section class="content">
@@ -24,7 +27,7 @@
           <article class="event">
             <div class="time">2:00 PM – 3:00 PM</div>
             <h2>Geloy’s Exhibit</h2>
-            <p>Let's check out the photos and just roam around.</p>
+            <p>Let's go see the photos and walk around.</p>
           </article>
           <article class="event">
             <div class="time">4:00 PM ONWARDS</div>
@@ -39,7 +42,7 @@
       <div class="reveal">
         <div class="section-label">02 — PICK A SPOT</div>
         <h2 class="cafe-heading">Cafe Options</h2>
-        <p class="cafe-intro">Choose whichever café you'd like for us to try.</p>
+        <p class="cafe-intro">Choose whichever café you'd like for us to try. Tap a card to pick your favorite!</p>
 
         <article class="cafe" data-name="Ani Cafe" tabindex="0" role="button" aria-pressed="false">
           <span class="check" aria-hidden="true">✓</span>
@@ -65,7 +68,7 @@
           <a class="cafe-link" href="https://vt.tiktok.com/ZStJYHyCU/" target="_blank" rel="noopener noreferrer">Check out this place ↗</a>
         </article>
 
-        <div class="selection" id="selection" aria-live="polite">
+        <div class="selection" id="selection" aria-live="polite" hidden>
           Your pick: <strong id="chosenCafe"></strong>
         </div>
 
