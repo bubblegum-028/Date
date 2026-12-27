@@ -17,7 +17,7 @@
     <header class="hero">
       <div class="eyebrow">December 29, 2026</div>
       <h1>A Little <em>Day Out</em></h1>
-      <p>PHOTOS · COFFEE · FOOD</p>
+      <p>ACTIVITIES · COFFEE · FOOD</p>
     </header>
 
     <section class="content">
@@ -26,8 +26,8 @@
         <div class="timeline">
           <article class="event">
             <div class="time">2:00 PM – 3:00 PM</div>
-            <h2>Geloy’s Exhibit</h2>
-            <p>Let's check out the photos and just roam around.   </p>
+            <h2>Afternoon Activity</h2>
+            <p>Pick whichever spot you feel like doing first—photos, art, or something fun.</p>
           </article>
           <article class="event">
             <div class="time">4:00 PM ONWARDS</div>
@@ -40,11 +40,58 @@
       <div class="divider" aria-hidden="true"></div>
 
       <div class="reveal">
-        <div class="section-label">02 — PICK A SPOT</div>
+        <div class="section-label">02 — PICK AN ACTIVITY</div>
+        <h2 class="cafe-heading">Activity Options</h2>
+        <p class="cafe-intro">Choose whichever activity you'd like for us to try.</p>
+
+        <article class="cafe" data-group="activity" data-name="Geloy’s Exhibit" tabindex="0" role="button" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <div class="cafe-number">OPTION 01</div>
+          <div class="cafe-name">Geloy’s Exhibit</div>
+          <div class="location">Let's check out the photos and just roam around.</div>
+        </article>
+
+        <article class="cafe" data-group="activity" data-name="Wii Jump Taguig" tabindex="0" role="button" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <div class="cafe-number">OPTION 02</div>
+          <div class="cafe-name">Wii Jump Taguig</div>
+          <div class="location">Indoor trampoline park—jump around and just have fun.</div>
+        </article>
+
+        <article class="cafe" data-group="activity" data-name="Digital Art Museum" tabindex="0" role="button" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <div class="cafe-number">OPTION 03</div>
+          <div class="cafe-name">Digital Art Museum</div>
+          <div class="location">Interactive art &amp; visuals</div>
+        </article>
+
+        <article class="cafe" data-group="activity" data-name="Art in Island" tabindex="0" role="button" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <div class="cafe-number">OPTION 04</div>
+          <div class="cafe-name">Art in Island</div>
+          <div class="location">3D art museum &amp; photo spots</div>
+        </article>
+
+        <article class="cafe" data-group="activity" data-name="Artbuds – Ceramic Painting" tabindex="0" role="button" aria-pressed="false">
+          <span class="check" aria-hidden="true">✓</span>
+          <div class="cafe-number">OPTION 05</div>
+          <div class="cafe-name">Artbuds – Ceramic Painting</div>
+          <div class="location">Chill ceramic painting session</div>
+        </article>
+
+        <div class="selection" id="activitySelection" aria-live="polite" hidden>
+          Activity pick: <strong id="chosenActivity"></strong>
+        </div>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <div class="reveal">
+        <div class="section-label">03 — PICK A SPOT</div>
         <h2 class="cafe-heading">Cafe Options</h2>
         <p class="cafe-intro">Choose whichever cafe you'd like for us to try.</p>
 
-        <article class="cafe" data-name="Ani Cafe" tabindex="0" role="button" aria-pressed="false">
+        <article class="cafe" data-group="cafe" data-name="Ani Cafe" tabindex="0" role="button" aria-pressed="false">
           <span class="check" aria-hidden="true">✓</span>
           <div class="cafe-number">OPTION 01</div>
           <div class="cafe-name">Ani Cafe</div>
@@ -52,26 +99,36 @@
           <a class="cafe-link" href="https://www.tiktok.com/@curiouscass_/video/7611834763682319623" target="_blank" rel="noopener noreferrer">Check out this place ↗</a>
         </article>
 
-        <article class="cafe" data-name="The Black Bean" tabindex="0" role="button" aria-pressed="false">
+        <article class="cafe" data-group="cafe" data-name="The Black Bean" tabindex="0" role="button" aria-pressed="false">
           <span class="check" aria-hidden="true">✓</span>
           <div class="cafe-number">OPTION 02</div>
           <div class="cafe-name">The Black Bean</div>
           <div class="location">Salcedo St., Legazpi Village, Makati</div>
-          <a class="cafe-link" href="https://www.tiktok.com/@coffeearchitect/video/7437811043725856007cd C:\Projects\Date" target="_blank" rel="noopener noreferrer">Check out this place ↗</a>
+          <a class="cafe-link" href="https://www.tiktok.com/@coffeearchitect/video/7437811043725856007" target="_blank" rel="noopener noreferrer">Check out this place ↗</a>
         </article>
 
-        <article class="cafe" data-name="TNB Coffee" tabindex="0" role="button" aria-pressed="false">
+        <article class="cafe" data-group="cafe" data-name="TNB Coffee" tabindex="0" role="button" aria-pressed="false">
           <span class="check" aria-hidden="true">✓</span>
           <div class="cafe-number">OPTION 03</div>
           <div class="cafe-name">TNB Coffee</div>
           <div class="location">Salcedo St., Legazpi Village, Makati</div>
-          <a class="cafe-link" href="https://www.tiktok.com/@coffeearchitect/video/7709444669364653320?" target="_blank" rel="noopener noreferrer">Check out this place ↗</a>
+          <a class="cafe-link" href="https://www.tiktok.com/@coffeearchitect/video/7709444669364653320" target="_blank" rel="noopener noreferrer">Check out this place ↗</a>
         </article>
 
         <div class="selection" id="selection" aria-live="polite" hidden>
-          Your pick: <strong id="chosenCafe"></strong>
+          Cafe pick: <strong id="chosenCafe"></strong>
         </div>
 
+        <form id="pickForm" action="https://formspree.io/f/xwlbazdr" method="POST" class="actions">
+          <input type="hidden" name="activity" id="activityInput">
+          <input type="hidden" name="cafe" id="cafeInput">
+          <button type="submit" class="action-btn primary" id="sendPickBtn" hidden>Send My Picks</button>
+        </form>
+
+        <div class="surprise" id="sentMessage" hidden>
+          <p>Got it! Can't wait to see you.</p>
+        </div>
+      </div>
     </section>
 
     <footer class="footer">

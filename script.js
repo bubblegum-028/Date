@@ -1,43 +1,107 @@
-// Cafe selection
-let selectedCafe = "";
+// Independent selection for Activity and Cafe groups
+const selected = {
+  activity: "",
+  cafe: ""
+};
 
-function selectCafe(card) {
-  document.querySelectorAll(".cafe").forEach((cafe) => {
-    cafe.classList.remove("selected");
-    cafe.setAttribute("aria-pressed", "false");
+function updateFormState() {
+  const activityInput = document.getElementById("activityInput");
+  const cafeInput = document.getElementById("cafeInput");
+  const sendPickBtn = document.getElementById("sendPickBtn");
+
+  if (activityInput) activityInput.value = selected.activity || "Not picked yet";
+  if (cafeInput) cafeInput.value = selected.cafe || "Not picked yet";
+
+  if (sendPickBtn && (selected.activity || selected.cafe)) {
+    sendPickBtn.hidden = false;
+  }
+}
+
+function selectOption(card) {
+  const group = card.dataset.group || "cafe";
+
+  document.querySelectorAll(`.cafe[data-group="${group}"]`).forEach((item) => {
+    item.classList.remove("selected");
+    item.setAttribute("aria-pressed", "false");
   });
 
   card.classList.add("selected");
   card.setAttribute("aria-pressed", "true");
-  selectedCafe = card.dataset.name;
+  selected[group] = card.dataset.name;
 
-  const selectionEl = document.getElementById("selection");
-  const chosenCafeEl = document.getElementById("chosenCafe");
-  if (chosenCafeEl) chosenCafeEl.textContent = selectedCafe;
-  if (selectionEl) {
-    selectionEl.hidden = false;
-    selectionEl.classList.add("show");
+  if (group === "activity") {
+    const activityBox = document.getElementById("activitySelection");
+    const chosenActivityEl = document.getElementById("chosenActivity");
+    if (chosenActivityEl) chosenActivityEl.textContent = selected.activity;
+    if (activityBox) {
+      activityBox.hidden = false;
+      activityBox.classList.add("show");
+    }
+  } else {
+    const selectionEl = document.getElementById("selection");
+    const chosenCafeEl = document.getElementById("chosenCafe");
+    if (chosenCafeEl) chosenCafeEl.textContent = selected.cafe;
+    if (selectionEl) {
+      selectionEl.hidden = false;
+      selectionEl.classList.add("show");
+    }
   }
 
-  // Optional: show the surprise note automatically when a cafe is picked
-  const surpriseEl = document.getElementById("surprise");
-  if (surpriseEl) surpriseEl.hidden = false;
+  updateFormState();
 }
 
 // Support both mouse/touch and keyboard selection.
 document.querySelectorAll(".cafe").forEach((card) => {
   card.addEventListener("click", (event) => {
     if (event.target.closest("a")) return;
-    selectCafe(card);
+    selectOption(card);
   });
 
   card.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      selectCafe(card);
+      selectOption(card);
     }
   });
 });
+
+// Send picks directly to Formspree without leaving the page
+const pickForm = document.getElementById("pickForm");
+const sendPickBtn = document.getElementById("sendPickBtn");
+const sentMessage = document.getElementById("sentMessage");
+
+if (pickForm) {
+  pickForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!sendPickBtn) return;
+
+    sendPickBtn.disabled = true;
+    sendPickBtn.textContent = "Sending...";
+
+    try {
+      const response = await fetch(pickForm.action, {
+        method: "POST",
+        body: new FormData(pickForm),
+        headers: {
+          Accept: "application/json"
+        }
+      });
+
+      if (response.ok) {
+        pickForm.hidden = true;
+        if (sentMessage) sentMessage.hidden = false;
+      } else {
+        sendPickBtn.disabled = false;
+        sendPickBtn.textContent = "Send My Picks";
+        alert("Oops, something went wrong. Please try again!");
+      }
+    } catch (error) {
+      sendPickBtn.disabled = false;
+      sendPickBtn.textContent = "Send My Picks";
+      alert("Couldn't send right now. Please check your connection and try again!");
+    }
+  });
+}
 
 // Scroll reveal, with a fallback for browsers without IntersectionObserver.
 const revealElements = document.querySelectorAll(".reveal");
